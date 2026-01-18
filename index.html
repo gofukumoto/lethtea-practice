@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LETHTEA｜鍼灸スポーツマッサージ</title>
+  <style>
+    :root {
+      --blue-900: #0c2f66;
+      --blue-700: #1a4ea1;
+      --blue-500: #2a6cd6;
+      --blue-100: #e9f1ff;
+      --white: #ffffff;
+      --gray-900: #1b1f2a;
+      --gray-600: #6a768b;
+      --shadow: 0 18px 40px rgba(12, 47, 102, 0.12);
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--gray-900);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--blue-100);
+      color: var(--blue-700);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(12, 47, 102, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--blue-900);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+
+    .nav-cta {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--blue-500);
+      color: var(--white);
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 80px 0 60px;
+      background: linear-gradient(120deg, #f7faff 0%, #ffffff 45%, #e9f1ff 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--blue-900);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--gray-600);
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .button-primary {
+      background: var(--blue-500);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--blue-500);
+      color: var(--blue-500);
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      color: var(--gray-600);
+    }
+
+    .hero-card li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      color: var(--blue-900);
+      margin: 14px 0 16px;
+    }
+
+    .section-description {
+      color: var(--gray-600);
+      max-width: 640px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 26px;
+      margin-top: 36px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(12, 47, 102, 0.08);
+    }
+
+    .card h3 {
+      color: var(--blue-900);
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--gray-600);
+      font-size: 0.98rem;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .highlight-box {
+      background: var(--blue-100);
+      border-radius: 24px;
+      padding: 32px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .stat {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      min-width: 140px;
+    }
+
+    .stat strong {
+      font-size: 1.4rem;
+      color: var(--blue-900);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .timeline-step {
+      background: var(--blue-500);
+      color: var(--white);
+      font-weight: 700;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .price-card {
+      border-radius: 24px;
+      padding: 30px;
+      border: 1px solid rgba(12, 47, 102, 0.12);
+      background: #f8fbff;
+    }
+
+    .price-card h4 {
+      font-size: 1.3rem;
+      color: var(--blue-900);
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-700);
+      margin: 12px 0;
+    }
+
+    .price-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--gray-600);
+    }
+
+    .cta {
+      background: var(--blue-700);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 40px;
+      display: grid;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cta p {
+      opacity: 0.9;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cta .button-secondary {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    footer {
+      background: #f4f7fc;
+      padding: 40px 0 50px;
+      color: var(--gray-600);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .footer-grid h4 {
+      color: var(--blue-900);
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 60px 0 40px;
+      }
+
+      .cta {
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">LETHTEA</div>
+      <nav class="nav-links">
+        <a href="#service">施術</a>
+        <a href="#strength">特徴</a>
+        <a href="#flow">流れ</a>
+        <a href="#price">料金</a>
+        <a href="#access">アクセス</a>
+      </nav>
+      <a class="nav-cta" href="#reserve">予約する</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">スポーツ鍼灸 × パフォーマンスケア</span>
+        <h1>身体の可能性を引き出す<br />LETHTEAのコンディショニング</h1>
+        <p>
+          LETHTEAは鍼灸・スポーツマッサージ・トレーニング指導を融合し、
+          競技力向上と日常の痛み改善を同時に叶える専門スタジオです。
+          完全予約制で、一人ひとりの目標に合わせたプランをご提案します。
+        </p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#reserve">初回カウンセリングを予約</a>
+          <a class="button-secondary" href="#service">施術メニューを見る</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <strong>LETHTEAでできること</strong>
+        <ul>
+          <li>✔ 筋膜リリース・鍼灸による痛みケア</li>
+          <li>✔ スポーツ動作改善とリカバリー支援</li>
+          <li>✔ 競技別トレーニングプランニング</li>
+          <li>✔ 女性アスリートのコンディション調整</li>
+        </ul>
+        <div class="stats">
+          <div class="stat">
+            <strong>98%</strong>
+            <div>リピート率</div>
+          </div>
+          <div class="stat">
+            <strong>1,200+</strong>
+            <div>施術実績</div>
+          </div>
+          <div class="stat">
+            <strong>90分</strong>
+            <div>平均ケア時間</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="service">
+    <div class="container">
+      <span class="tag">Service</span>
+      <h2 class="section-title">目的別のケアで身体の質を高める</h2>
+      <p class="section-description">
+        慢性的な疲労から競技特有の痛みまで、現状を丁寧に評価し、
+        鍼灸・手技・トレーニングを組み合わせた最適なプログラムをご提供します。
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>スポーツ鍼灸</h3>
+          <p>
+            パフォーマンスの阻害要因となる筋緊張や痛みを改善。
+            痛みの根本原因を見極め、回復を早めます。
+          </p>
+        </div>
+        <div class="card">
+          <h3>コンディショニングマッサージ</h3>
+          <p>
+            深層筋へのアプローチで回復力を高め、試合期の疲労や張りを解消。
+            スポーツ現場の知見を活かした施術です。
+          </p>
+        </div>
+        <div class="card">
+          <h3>機能改善トレーニング</h3>
+          <p>
+            姿勢・動作・筋バランスを評価し、競技力アップにつながるトレーニングを設計。
+            セルフケアもお伝えします。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="strength">
+    <div class="container split">
+      <div>
+        <span class="tag">Strength</span>
+        <h2 class="section-title">専門家チームによる一貫サポート</h2>
+        <p class="section-description">
+          国家資格保持者とトレーナーが連携し、施術・リハビリ・トレーニングを
+          シームレスに提供。来院時だけでなく日常生活のケアも徹底サポートします。
+        </p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-step">1</div>
+            <div>
+              <strong>カウンセリングと評価</strong>
+              <p>競技歴や生活習慣まで丁寧にヒアリング。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-step">2</div>
+            <div>
+              <strong>施術と動作調整</strong>
+              <p>痛みの改善だけでなく、再発を防ぐ動作を指導。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-step">3</div>
+            <div>
+              <strong>セルフケアプログラム</strong>
+              <p>自宅でできるストレッチや補強を動画で提供。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <h3>選ばれる理由</h3>
+        <ul>
+          <li>✔ 女性にも安心なプライベート空間</li>
+          <li>✔ 競技帯同経験のある施術者が対応</li>
+          <li>✔ 最新の体組成・動作解析機器を導入</li>
+          <li>✔ 予約から支払いまでスマート完結</li>
+        </ul>
+        <div class="stats">
+          <div class="stat">
+            <strong>24h</strong>
+            <div>オンライン予約</div>
+          </div>
+          <div class="stat">
+            <strong>30%</strong>
+            <div>紹介率</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="container">
+      <span class="tag">Flow</span>
+      <h2 class="section-title">ご利用の流れ</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>ご予約</h3>
+          <p>24時間受付のオンライン予約またはLINEでご相談ください。</p>
+        </div>
+        <div class="card">
+          <h3>カウンセリング</h3>
+          <p>目標・症状・競技状況を確認し、施術プランを作成します。</p>
+        </div>
+        <div class="card">
+          <h3>施術・指導</h3>
+          <p>鍼灸と手技、トレーニングを組み合わせて最適なケアを実施。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="price">
+    <div class="container">
+      <span class="tag">Price</span>
+      <h2 class="section-title">料金プラン</h2>
+      <p class="section-description">初回はカウンセリングを含めた90分のプログラムをご用意しています。</p>
+      <div class="grid-3">
+        <div class="price-card">
+          <h4>初回パフォーマンスチェック</h4>
+          <div class="price">¥9,800</div>
+          <ul>
+            <li>・カウンセリング＋動作解析</li>
+            <li>・鍼灸＆マッサージ</li>
+            <li>・セルフケア指導</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h4>コンディショニング60</h4>
+          <div class="price">¥7,200</div>
+          <ul>
+            <li>・鍼灸 or マッサージ</li>
+            <li>・疲労回復集中ケア</li>
+            <li>・ストレッチサポート</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h4>トレーニング＋施術90</h4>
+          <div class="price">¥12,000</div>
+          <ul>
+            <li>・パーソナルトレーニング</li>
+            <li>・鍼灸＆リカバリー</li>
+            <li>・栄養アドバイス</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reserve">
+    <div class="container cta">
+      <div>
+        <h2>あなたの目標に合わせた専属ケアを始めましょう</h2>
+        <p>初回限定の体験プログラムを用意しています。オンライン予約で簡単にお申し込み可能です。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button-primary" href="#access">予約フォームへ</a>
+        <a class="button-secondary" href="tel:000-1234-5678">電話で相談する</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="access">
+    <div class="container split">
+      <div>
+        <span class="tag">Access</span>
+        <h2 class="section-title">アクセス & 営業時間</h2>
+        <p class="section-description">
+          東京都内の主要駅から徒歩圏内。試合前後のコンディショニングや
+          仕事帰りのリカバリーにも通いやすい立地です。
+        </p>
+        <div class="card" style="margin-top: 20px;">
+          <p><strong>所在地：</strong>東京都渋谷区神宮前0-0-0 LETHTEAビル2F</p>
+          <p><strong>営業時間：</strong>10:00 - 21:00（最終受付 19:30）</p>
+          <p><strong>定休日：</strong>水曜日 / 試合帯同日</p>
+          <p><strong>電話：</strong>000-1234-5678</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <h3>よくあるご質問</h3>
+        <ul>
+          <li>Q. どの競技の選手が多いですか？<br />A. 陸上、サッカー、格闘技など幅広く対応しています。</li>
+          <li>Q. 鍼は痛いですか？<br />A. 髪の毛ほどの細さで、痛みは最小限です。</li>
+          <li>Q. 初心者でも受けられますか？<br />A. もちろんです。日常の疲労ケアにもおすすめです。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo">LETHTEA</div>
+        <p>鍼灸スポーツマッサージ・コンディショニングスタジオ</p>
+      </div>
+      <div>
+        <h4>メニュー</h4>
+        <p>スポーツ鍼灸</p>
+        <p>マッサージ</p>
+        <p>トレーニング</p>
+      </div>
+      <div>
+        <h4>予約</h4>
+        <p>オンライン予約</p>
+        <p>LINE相談</p>
+        <p>初回体験</p>
+      </div>
+      <div>
+        <h4>お問い合わせ</h4>
+        <p>info@lethtea.jp</p>
+        <p>000-1234-5678</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
